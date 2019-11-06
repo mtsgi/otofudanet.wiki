@@ -2,8 +2,8 @@ APIの仕様を書くよ
 
 ### [get] /api/v1/users/:nfcid
 
-- `:nfcid`：読み取りたいユーザーのNFCカードのIDです。大文字を含んでいてもよいですが、DB登録時にはすべてdowncaseされます。
-- このAPIは、NFCが新規カードであるかそうでないかによって挙動が異なります。
+- `:nfcid`：読み取りたいユーザーのNFCカードのIDです。大文字／小文字の差異を区別しないため、大文字を含んでいてもよいですがDB登録時にはすべてdowncaseされます。
+- このエンドポイントは、NFCが新規カードであるかそうでないかによって挙動が異なります。
 
 #### 新規カードの場合
 
@@ -53,7 +53,7 @@ NFCのIDがまだDBに登録されていない場合、その場でNFCIDを持�
 
 ステータスは**SUCCESS**です
 
-```json
+```js
 {
   "status": "SUCCESS",
   "data": {
@@ -62,7 +62,7 @@ NFCのIDがまだDBに登録されていない場合、その場でNFCIDを持�
     "public_uid": "98ed",
     "registered": true,
     "slowfast": true,
-    "hispeed": 17
+    "hispeed": 17 // 17/2 -> ハイスピは"8.5"
   }
 }
 ```
